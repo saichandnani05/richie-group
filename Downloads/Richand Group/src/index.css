@@ -85,11 +85,11 @@
 @keyframes countUp {
   from {
     opacity: 0;
-    transform: scale(0.5) rotate(-180deg);
+    transform: scale(0.5);
   }
   to {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
 }
 
@@ -116,6 +116,39 @@
   }
   90% {
     transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes rocket-bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes contained-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.01);
   }
 }
 
@@ -459,6 +492,18 @@
   animation: bounce 20s ease-in-out infinite;
 }
 
+.animate-rocket-bounce {
+  animation: rocket-bounce 20s ease-in-out infinite;
+}
+
+.animate-contained-float {
+  animation: contained-float 4s ease-in-out infinite;
+}
+
+.animate-subtle-float {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
 .animate-bounce-super-slow {
   animation: bounce 100s ease-in-out infinite;
 }
@@ -603,9 +648,10 @@
   position: absolute;
   width: 4px;
   height: 4px;
-  background: linear-gradient(45deg, #0176D3, #00D4FF);
+  background: linear-gradient(45deg, #06b6d4, #3b82f6, #6366f1, #8b5cf6);
   border-radius: 50%;
-  opacity: 0.6;
+  opacity: 0.8;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
 }
 
 /* Glass Morphism Effect */

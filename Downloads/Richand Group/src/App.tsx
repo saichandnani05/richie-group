@@ -176,10 +176,10 @@ function App() {
   ];
 
   const stats = [
-    { number: "500+", label: "Projects Completed", icon: <Target className="w-6 h-6" />, animation: "animate-bounce-super-slow" },
-    { number: "200+", label: "Happy Clients", icon: <Heart className="w-6 h-6" />, animation: "animate-heartBeat" },
-    { number: "50+", label: "Team Members", icon: <Users className="w-6 h-6" />, animation: "animate-pulse" },
-    { number: "5+", label: "Years Experience", icon: <Award className="w-6 h-6" />, animation: "animate-tada" }
+    { number: "500+", label: "Projects Completed", icon: <Target className="w-6 h-6" />, animation: "" },
+    { number: "200+", label: "Happy Clients", icon: <Heart className="w-6 h-6" />, animation: "" },
+    { number: "50+", label: "Team Members", icon: <Users className="w-6 h-6" />, animation: "" },
+    { number: "5+", label: "Years Experience", icon: <Award className="w-6 h-6" />, animation: "" }
   ];
 
   const features = [
@@ -204,7 +204,7 @@ function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 relative overflow-hidden">
+            <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800 relative overflow-hidden">
       {/* Particle Background */}
       <div className="particle-container">
         {particles.map((particle) => (
@@ -226,17 +226,17 @@ function App() {
       {/* Navigation */}
       <nav className={`fixed top-0 w-full z-50 transition-all duration-700 ${
         scrollY > 50 
-          ? 'bg-white/90 backdrop-blur-xl shadow-2xl' 
+          ? 'bg-slate-900/95 backdrop-blur-xl shadow-2xl' 
           : 'bg-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex-shrink-0 transform hover:scale-110 transition-all duration-300 animate-fadeInLeft">
               <div className="flex items-center">
-                <div className="w-12 h-12 bg-gradient-to-r from-[#0176D3] to-[#00D4FF] rounded-xl flex items-center justify-center shadow-lg animate-glow">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg animate-glow">
                   <Code className="w-7 h-7 text-white animate-spin" />
                 </div>
-                <span className="ml-4 text-2xl font-bold text-gray-800">
+                <span className="ml-4 text-2xl font-bold text-white">
                   RichandGroup
                 </span>
               </div>
@@ -255,15 +255,15 @@ function App() {
                     href={item.href} 
                     className={`transition-all duration-300 px-4 py-2 text-sm font-semibold relative group hover-lift ${
                       activeSection === item.id 
-                        ? 'text-[#0176D3]' 
-                        : 'text-gray-600 hover:text-[#0176D3]'
+                        ? 'text-cyan-400' 
+                        : 'text-gray-300 hover:text-cyan-400'
                     }`}
                   >
                     {item.label}
                     <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0176D3] to-[#00D4FF] group-hover:w-full transition-all duration-300"></span>
                   </a>
                 ))}
-                <button className="bg-gradient-to-r from-[#0176D3] to-[#00D4FF] text-white px-8 py-3 rounded-full hover:shadow-xl hover:scale-105 transition-all duration-300 font-semibold animate-pulse-super-slow">
+                <button className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-8 py-3 rounded-full hover:shadow-xl hover:scale-105 transition-all duration-300 font-semibold animate-pulse-super-slow">
                   Get Started
                 </button>
               </div>
@@ -272,7 +272,7 @@ function App() {
             <div className="md:hidden">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-gray-600 hover:text-[#0176D3] focus:outline-none transform hover:scale-110 transition-all duration-300"
+                className="text-gray-300 hover:text-cyan-400 focus:outline-none transform hover:scale-110 transition-all duration-300"
               >
                 {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -283,7 +283,7 @@ function App() {
         {/* Mobile menu */}
         {isMenuOpen && (
           <div className="md:hidden animate-slideInFromTop">
-            <div className="glass backdrop-blur-xl border-b border-white/20 shadow-2xl">
+            <div className="bg-slate-900/95 backdrop-blur-xl border-b border-gray-300/20 shadow-2xl">
               <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 {[
                   { href: '#home', label: 'Home' },
@@ -294,13 +294,13 @@ function App() {
                   <a 
                     key={item.href}
                     href={item.href} 
-                    className="text-gray-600 hover:text-[#0176D3] block px-4 py-3 text-base font-semibold hover:bg-gray-100 rounded-lg transition-all duration-300"
+                    className="text-gray-300 hover:text-cyan-400 block px-4 py-3 text-base font-semibold hover:bg-slate-800/50 rounded-lg transition-all duration-300"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.label}
                   </a>
                 ))}
-                <button className="w-full text-left bg-gradient-to-r from-[#0176D3] to-[#00D4FF] text-white px-4 py-3 rounded-full hover:shadow-lg transition-all duration-300 font-semibold mt-4">
+                <button className="w-full text-left bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-4 py-3 rounded-full hover:shadow-lg transition-all duration-300 font-semibold mt-4">
                   Get Started
                 </button>
               </div>
@@ -320,35 +320,35 @@ function App() {
       >
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-[#00D4FF]/20 to-[#0176D3]/20 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-[#7F39FB]/20 to-[#0176D3]/20 rounded-full blur-3xl animate-float delay-1000"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-[#E74694]/10 to-[#C73B5C]/10 rounded-full blur-3xl animate-morph"></div>
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-600/20 to-cyan-500/20 rounded-full blur-3xl animate-float"></div>
+          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-slate-600/20 to-gray-500/20 rounded-full blur-3xl animate-float delay-1000"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-blue-500/15 to-slate-500/15 rounded-full blur-3xl animate-morph"></div>
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center px-6 py-3 rounded-full bg-white/80 border border-[#0176D3]/20 mb-8 animate-slideInDown shadow-lg">
-              <Rocket className="w-5 h-5 text-[#0176D3] mr-2 animate-bounce" />
-              <span className="text-[#0176D3] font-semibold text-sm">Transforming Businesses Since 2020</span>
+            <div className="inline-flex items-center px-6 py-3 rounded-full bg-slate-800/80 border border-cyan-400/30 mb-8 animate-slideInDown shadow-lg">
+              <Rocket className="w-5 h-5 text-cyan-400 mr-2 animate-rocket-bounce" />
+              <span className="text-cyan-400 font-semibold text-sm">Transforming Businesses Since 2020</span>
             </div>
             
-            <h1 className="text-6xl md:text-8xl font-bold text-gray-800 mb-8 leading-tight animate-fadeInUp delay-200">
+            <h1 className="text-6xl md:text-8xl font-bold text-white mb-8 leading-tight animate-fadeInUp delay-200">
               Empowering Your
-              <span className="text-gradient block mt-2 animate-shimmer">
+              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent block mt-2 animate-shimmer">
                 Digital Future
               </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed animate-fadeInUp delay-400">
+            <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed animate-fadeInUp delay-400">
               RichandGroup delivers comprehensive IT consulting and staffing solutions. From resume building to mobile app development, we transform your vision into reality with expert precision.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center animate-fadeInUp delay-600">
-              <button className="bg-gradient-to-r from-[#0176D3] to-[#00D4FF] text-white px-10 py-5 rounded-full hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold text-lg flex items-center justify-center group animate-pulse-super-slow">
+              <button className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-10 py-5 rounded-full hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold text-lg flex items-center justify-center group animate-pulse-super-slow">
                 Explore Services
                 <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />
               </button>
-              <button className="border-2 border-[#0176D3] text-[#0176D3] px-10 py-5 rounded-full hover:bg-[#0176D3] hover:text-white hover:shadow-xl hover:scale-105 transition-all duration-300 font-semibold text-lg hover-lift">
+              <button className="border-2 border-cyan-400 text-cyan-400 px-10 py-5 rounded-full hover:bg-cyan-400 hover:text-white hover:shadow-xl hover:scale-105 transition-all duration-300 font-semibold text-lg hover-lift">
                 Schedule Consultation
               </button>
             </div>
@@ -358,12 +358,12 @@ function App() {
           <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 animate-fadeInUp delay-800">
             {stats.map((stat, index) => (
               <div key={index} className="text-center group hover:scale-110 transition-all duration-300 scroll-trigger">
-                <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 hover-lift">
-                  <div className={`text-[#00D4FF] mb-3 flex justify-center group-hover:scale-110 transition-transform duration-300 ${stat.animation}`}>
+                <div className="bg-slate-800/50 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-300/20 hover-lift">
+                  <div className={`text-cyan-400 mb-3 flex justify-center group-hover:scale-110 transition-transform duration-300 ${stat.animation}`}>
                     {stat.icon}
                   </div>
-                  <div className="text-3xl md:text-4xl font-bold text-gray-800 mb-2 animate-countUp">{stat.number}</div>
-                  <div className="text-gray-600 font-semibold">{stat.label}</div>
+                  <div className="text-3xl md:text-4xl font-bold text-white mb-2 animate-countUp">{stat.number}</div>
+                  <div className="text-gray-300 font-semibold">{stat.label}</div>
                 </div>
               </div>
             ))}
@@ -379,12 +379,12 @@ function App() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20 scroll-trigger">
-            <div className="inline-flex items-center px-6 py-3 rounded-full bg-white/80 border border-[#0176D3]/20 mb-6 shadow-lg">
-              <Sparkles className="w-5 h-5 text-[#0176D3] mr-2 animate-spin" />
-              <span className="text-[#0176D3] font-semibold text-sm">Premium Services</span>
+            <div className="inline-flex items-center px-6 py-3 rounded-full bg-slate-800/80 border border-cyan-400/30 mb-6 shadow-lg">
+              <Sparkles className="w-5 h-5 text-cyan-400 mr-2 animate-spin" />
+              <span className="text-cyan-400 font-semibold text-sm">Premium Services</span>
             </div>
-            <h2 className="text-5xl md:text-6xl font-bold text-gray-800 mb-6 animate-fadeInUp">Our Expert Services</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-fadeInUp delay-200">
+            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 animate-fadeInUp">Our Expert Services</h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed animate-fadeInUp delay-200">
               Comprehensive solutions designed to accelerate your growth and success in the digital landscape.
             </p>
           </div>
@@ -393,7 +393,7 @@ function App() {
             {services.map((service, index) => (
               <div 
                 key={index} 
-                className={`group bg-white rounded-3xl p-8 border border-gray-200 hover:border-transparent hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-trigger ${service.animation}`}
+                className={`group bg-slate-800/30 rounded-3xl p-8 border border-slate-300/20 hover:border-transparent hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-trigger ${service.animation}`}
                 style={{animationDelay: `${index * 200}ms`}}
               >
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-r ${service.gradient} flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg animate-glow`}>
@@ -401,17 +401,17 @@ function App() {
                     {service.icon}
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-4 group-hover:text-[#0176D3] transition-colors duration-300">{service.title}</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">{service.description}</p>
+                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors duration-300">{service.title}</h3>
+                <p className="text-gray-300 mb-6 leading-relaxed">{service.description}</p>
                 <ul className="space-y-3 mb-8">
                   {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center text-sm text-gray-600">
+                    <li key={featureIndex} className="flex items-center text-sm text-gray-300">
                       <CheckCircle className="w-5 h-5 text-[#11B584] mr-3 flex-shrink-0 animate-pulse" />
                       {feature}
                     </li>
                   ))}
                 </ul>
-                <button className="text-[#0176D3] hover:text-[#00D4FF] font-semibold flex items-center group-hover:translate-x-2 transition-all duration-300">
+                <button className="text-cyan-400 hover:text-white font-semibold flex items-center group-hover:translate-x-2 transition-all duration-300">
                   Learn More
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </button>
@@ -428,34 +428,34 @@ function App() {
         className="py-24 relative overflow-hidden"
       >
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 right-20 w-64 h-64 bg-gradient-to-br from-[#00D4FF]/10 to-[#0176D3]/10 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute bottom-20 left-20 w-64 h-64 bg-gradient-to-br from-[#7F39FB]/10 to-[#0176D3]/10 rounded-full blur-3xl animate-float delay-1000"></div>
+          <div className="absolute top-20 right-20 w-64 h-64 bg-gradient-to-br from-blue-500/15 to-cyan-500/15 rounded-full blur-3xl animate-subtle-float"></div>
+          <div className="absolute bottom-20 left-20 w-64 h-64 bg-gradient-to-br from-slate-500/15 to-gray-500/15 rounded-full blur-3xl animate-subtle-float delay-1000"></div>
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="scroll-trigger animate-fadeInLeft">
-              <div className="inline-flex items-center px-6 py-3 rounded-full bg-white/80 border border-[#0176D3]/20 mb-8 shadow-lg">
-                <Target className="w-5 h-5 text-[#0176D3] mr-2 animate-bounce" />
-                <span className="text-[#0176D3] font-semibold text-sm">Why Choose Us</span>
+              <div className="inline-flex items-center px-6 py-3 rounded-full bg-slate-800/80 border border-cyan-400/30 mb-8 shadow-lg">
+                <Target className="w-5 h-5 text-cyan-400 mr-2" />
+                <span className="text-cyan-400 font-semibold text-sm">Why Choose Us</span>
               </div>
               
-              <h2 className="text-5xl md:text-6xl font-bold text-gray-800 mb-8 animate-fadeInUp">
+              <h2 className="text-5xl md:text-6xl font-bold text-white mb-8 animate-fadeInUp">
                 Why Choose RichandGroup?
               </h2>
-              <p className="text-xl text-gray-600 mb-12 leading-relaxed animate-fadeInUp delay-200">
+              <p className="text-xl text-gray-300 mb-12 leading-relaxed animate-fadeInUp delay-200">
                 With years of expertise in IT consulting and staffing, we've helped hundreds of professionals and businesses achieve their goals. Our comprehensive approach combines technical excellence with strategic thinking.
               </p>
               
               <div className="space-y-8">
                 {features.map((feature, index) => (
                   <div key={index} className="flex items-start group hover:scale-105 transition-all duration-300 scroll-trigger">
-                    <div className={`flex-shrink-0 w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:rotate-3 transition-all duration-300 animate-glow`}>
+                    <div className={`flex-shrink-0 w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300`}>
                       {feature.icon}
                     </div>
                     <div className="ml-6">
-                                          <h3 className="text-xl font-bold text-gray-800 mb-3 group-hover:text-[#0176D3] transition-colors duration-300">{feature.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                                          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors duration-300">{feature.title}</h3>
+                    <p className="text-gray-300 leading-relaxed">{feature.description}</p>
                     </div>
                   </div>
                 ))}
@@ -463,7 +463,7 @@ function App() {
             </div>
             
             <div className="relative scroll-trigger animate-fadeInRight">
-              <div className="bg-gradient-to-br from-[#0176D3] to-[#00D4FF] rounded-3xl p-10 text-white shadow-2xl transform hover:scale-105 transition-all duration-300 relative overflow-hidden animate-glow">
+              <div className="bg-gradient-to-br from-blue-600 to-cyan-500 rounded-3xl p-10 text-white shadow-2xl transform hover:scale-105 transition-all duration-300 relative overflow-hidden animate-glow">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
                 <div className="relative z-10">
                   <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-8 backdrop-blur-sm animate-pulse">
@@ -473,7 +473,7 @@ function App() {
                   <p className="text-[#B3E5FC] mb-8 text-lg leading-relaxed">
                     Let's discuss how we can help you achieve your goals with our comprehensive IT solutions and expert guidance.
                   </p>
-                  <button className="bg-white text-[#0176D3] px-8 py-4 rounded-full hover:bg-gray-100 hover:scale-105 transition-all duration-300 font-semibold text-lg shadow-lg hover-lift">
+                  <button className="bg-white text-blue-600 px-8 py-4 rounded-full hover:bg-gray-100 hover:scale-105 transition-all duration-300 font-semibold text-lg shadow-lg hover-lift">
                     Schedule a Consultation
                   </button>
                 </div>
@@ -491,63 +491,63 @@ function App() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20 scroll-trigger">
-            <div className="inline-flex items-center px-6 py-3 rounded-full bg-white/80 border border-[#0176D3]/20 mb-6 shadow-lg">
-              <Mail className="w-5 h-5 text-[#0176D3] mr-2 animate-wave" />
-              <span className="text-[#0176D3] font-semibold text-sm">Get In Touch</span>
+            <div className="inline-flex items-center px-6 py-3 rounded-full bg-slate-800/80 border border-cyan-400/30 mb-6 shadow-lg">
+              <Mail className="w-5 h-5 text-cyan-400 mr-4 animate-wave" />
+              <span className="text-cyan-400 font-semibold text-sm">Get In Touch</span>
             </div>
-            <h2 className="text-5xl md:text-6xl font-bold text-gray-800 mb-6 animate-fadeInUp">Get In Touch</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-fadeInUp delay-200">
+            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 animate-fadeInUp">Get In Touch</h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed animate-fadeInUp delay-200">
               Ready to transform your business? Contact us today for a free consultation and discover how we can help you succeed.
             </p>
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2 scroll-trigger animate-fadeInLeft">
-              <form className="bg-white rounded-3xl p-10 shadow-lg border border-gray-200">
+              <form className="bg-slate-800/30 rounded-3xl p-10 shadow-lg border border-slate-300/20">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div className="group">
-                    <label htmlFor="firstName" className="block text-sm font-semibold text-gray-800 mb-3">
+                    <label htmlFor="firstName" className="block text-sm font-semibold text-white mb-3">
                       First Name
                     </label>
                     <input
                       type="text"
                       id="firstName"
-                      className="w-full px-6 py-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0176D3] focus:border-transparent transition-all duration-300 bg-white text-gray-800 placeholder-gray-500 group-hover:border-[#0176D3]/50"
+                      className="w-full px-6 py-4 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 bg-slate-900/30 text-white placeholder-gray-400 group-hover:border-cyan-400/50"
                       placeholder="John"
                     />
                   </div>
                   <div className="group">
-                    <label htmlFor="lastName" className="block text-sm font-semibold text-gray-800 mb-3">
+                    <label htmlFor="lastName" className="block text-sm font-semibold text-white mb-3">
                       Last Name
                     </label>
                     <input
                       type="text"
                       id="lastName"
-                      className="w-full px-6 py-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0176D3] focus:border-transparent transition-all duration-300 bg-white text-gray-800 placeholder-gray-500 group-hover:border-[#0176D3]/50"
+                      className="w-full px-6 py-4 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 bg-slate-900/30 text-white placeholder-gray-400 group-hover:border-cyan-400/50"
                       placeholder="Doe"
                     />
                   </div>
                 </div>
                 
                 <div className="mb-6 group">
-                  <label htmlFor="email" className="block text-sm font-semibold text-gray-800 mb-3">
+                  <label htmlFor="email" className="block text-sm font-semibold text-white mb-3">
                     Email Address
                   </label>
                   <input
                     type="email"
                     id="email"
-                    className="w-full px-6 py-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0176D3] focus:border-transparent transition-all duration-300 bg-white text-gray-800 placeholder-gray-500 group-hover:border-[#0176D3]/50"
+                    className="w-full px-6 py-4 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 bg-slate-900/30 text-white placeholder-gray-400 group-hover:border-cyan-400/50"
                     placeholder="john@example.com"
                   />
                 </div>
                 
                 <div className="mb-6 group">
-                  <label htmlFor="service" className="block text-sm font-semibold text-gray-800 mb-3">
+                  <label htmlFor="service" className="block text-sm font-semibold text-white mb-3">
                     Service Interest
                   </label>
                   <select
                     id="service"
-                    className="w-full px-6 py-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0176D3] focus:border-transparent transition-all duration-300 bg-white text-gray-800 group-hover:border-[#0176D3]/50"
+                    className="w-full px-6 py-4 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 bg-slate-900/30 text-white group-hover:border-cyan-400/50"
                   >
                     <option value="">Select a service</option>
                     <option value="resume">Resume Building</option>
@@ -560,20 +560,20 @@ function App() {
                 </div>
                 
                 <div className="mb-8 group">
-                  <label htmlFor="message" className="block text-sm font-semibold text-gray-800 mb-3">
+                  <label htmlFor="message" className="block text-sm font-semibold text-white mb-3">
                     Message
                   </label>
                   <textarea
                     id="message"
                     rows={5}
-                    className="w-full px-6 py-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0176D3] focus:border-transparent transition-all duration-300 resize-none bg-white text-gray-800 placeholder-gray-500 group-hover:border-[#0176D3]/50"
+                    className="w-full px-6 py-4 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300 resize-none bg-slate-900/30 text-white placeholder-gray-400 group-hover:border-cyan-400/50"
                     placeholder="Tell us about your project or requirements..."
                   ></textarea>
                 </div>
                 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-[#0176D3] to-[#00D4FF] text-white px-8 py-4 rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300 font-semibold text-lg hover-lift"
+                  className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-8 py-4 rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300 font-semibold text-lg hover-lift"
                 >
                   Send Message
                 </button>
@@ -581,32 +581,32 @@ function App() {
             </div>
             
             <div className="space-y-8 scroll-trigger animate-fadeInRight">
-              <div className="bg-white rounded-3xl p-8 shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300 hover-lift">
-                <h3 className="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+              <div className="bg-slate-800/30 rounded-3xl p-8 shadow-lg border border-slate-300/20 hover:shadow-xl transition-all duration-300 hover-lift">
+                <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
                 
                 <div className="space-y-6">
                   <div className="flex items-center group hover:scale-105 transition-all duration-300">
-                    <div className="w-12 h-12 bg-gradient-to-r from-[#0176D3] to-[#00D4FF] rounded-xl flex items-center justify-center mr-4 shadow-lg animate-glow">
+                    <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl flex items-center justify-center mr-4 shadow-lg animate-glow">
                       <Mail className="w-6 h-6 text-white" />
                     </div>
-                    <span className="text-gray-600 font-medium">info@richandgroup.com</span>
+                    <span className="text-gray-300 font-medium">info@richandgroup.com</span>
                   </div>
                   <div className="flex items-center group hover:scale-105 transition-all duration-300">
                     <div className="w-12 h-12 bg-gradient-to-r from-[#11B584] to-[#0B8043] rounded-xl flex items-center justify-center mr-4 shadow-lg animate-glow">
                       <Phone className="w-6 h-6 text-white" />
                     </div>
-                    <span className="text-gray-600 font-medium">+1 (555) 123-4567</span>
+                    <span className="text-gray-300 font-medium">+1 (555) 123-4567</span>
                   </div>
                   <div className="flex items-start group hover:scale-105 transition-all duration-300">
                     <div className="w-12 h-12 bg-gradient-to-r from-[#E74694] to-[#C73B5C] rounded-xl flex items-center justify-center mr-4 shadow-lg flex-shrink-0 animate-glow">
                       <MapPin className="w-6 h-6 text-white" />
                     </div>
-                    <span className="text-gray-600 font-medium">123 Business Avenue, Suite 100<br />City, State 12345</span>
+                    <span className="text-gray-300 font-medium">123 Business Avenue, Suite 100<br />City, State 12345</span>
                   </div>
                 </div>
               </div>
               
-              <div className="bg-gradient-to-br from-[#0176D3] to-[#00D4FF] rounded-3xl p-8 text-white shadow-2xl hover:scale-105 transition-all duration-300 relative overflow-hidden animate-glow">
+              <div className="bg-gradient-to-br from-blue-600 to-cyan-500 rounded-3xl p-8 text-white shadow-2xl hover:scale-105 transition-all duration-300 relative overflow-hidden animate-glow">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
                 <div className="relative z-10">
                   <h3 className="text-2xl font-bold mb-4">Quick Response</h3>
@@ -625,28 +625,28 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-br from-gray-100 to-gray-200 text-gray-800 py-16 relative overflow-hidden">
+      <footer className="bg-gradient-to-br from-slate-950 to-gray-900 text-white py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0176D3]/5 to-[#00D4FF]/5"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-[#00D4FF] to-[#0176D3] rounded-xl flex items-center justify-center shadow-lg animate-glow">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg animate-glow">
                   <Code className="w-7 h-7 text-white animate-spin" />
                 </div>
-                <span className="ml-4 text-2xl font-bold text-gray-800">RichandGroup</span>
+                <span className="ml-4 text-2xl font-bold text-white">RichandGroup</span>
               </div>
-              <p className="text-gray-600 mb-8 max-w-md leading-relaxed text-lg">
+              <p className="text-gray-300 mb-8 max-w-md leading-relaxed text-lg">
                 Empowering businesses and professionals with comprehensive IT consulting and staffing solutions for the digital age.
               </p>
-              <div className="text-gray-600">
+              <div className="text-gray-300">
                 <p>&copy; 2025 RichandGroup. All rights reserved.</p>
               </div>
             </div>
             
             <div>
               <h3 className="text-xl font-bold mb-6">Services</h3>
-              <ul className="space-y-3 text-gray-600">
+              <ul className="space-y-3 text-gray-300">
                 <li><a href="#" className="hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block">Resume Building</a></li>
                 <li><a href="#" className="hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block">Personality Development</a></li>
                 <li><a href="#" className="hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block">Custom Projects</a></li>
@@ -658,7 +658,7 @@ function App() {
             
             <div>
               <h3 className="text-xl font-bold mb-6">Company</h3>
-              <ul className="space-y-3 text-gray-600">
+              <ul className="space-y-3 text-gray-300">
                 <li><a href="#about" className="hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block">About Us</a></li>
                 <li><a href="#contact" className="hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block">Contact</a></li>
                 <li><a href="#" className="hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block">Careers</a></li>
